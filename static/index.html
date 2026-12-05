@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grok YouTube to Notes — Turn videos into study notes</title>
+  <meta name="description" content="Paste a YouTube URL, get structured study notes in minutes: TL;DR, key takeaways, timestamped notes, action items. Powered by Grok.">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <h1>Grok YouTube to Notes</h1>
+      <p class="tagline">Paste a YouTube URL. Get the notes in minutes — not the hour it takes to watch it.</p>
+      <p class="sub">Built for students and busy professionals. Powered by Grok.</p>
+    </header>
+
+    <section class="card input-card" aria-label="Summarise a video">
+      <label for="url">YouTube video URL</label>
+      <div class="input-row">
+        <input id="url" type="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off" spellcheck="false">
+        <button id="summarizeBtn" type="button">Summarise</button>
+      </div>
+      <p class="hint">We use the video's English captions. Videos without captions cannot be summarised.</p>
+      <div class="actions-row">
+        <button id="demoBtn" type="button" class="secondary">Try the demo — no API key needed</button>
+        <span id="status" class="status" role="status"></span>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section id="results" class="results" hidden aria-live="polite">
+      <div class="results-head">
+        <h2 id="resultTitle"></h2>
+        <p class="meta"><a id="videoLink" href="#" target="_blank" rel="noopener">Watch on YouTube</a> <span id="demoBadge" class="badge" hidden>Demo</span></p>
+        <div class="export-row">
+          <button id="copyBtn" type="button" class="secondary">Copy notes</button>
+          <button id="downloadBtn" type="button" class="secondary">Download Markdown</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>TL;DR</h3>
+        <ul id="tldr" class="tldr"></ul>
+      </div>
+
+      <div class="card">
+        <h3>Key Takeaways</h3>
+        <ul id="takeaways"></ul>
+      </div>
+
+      <div class="card">
+        <h3>Timestamped Notes</h3>
+        <p class="hint">Click a timestamp to jump back to that moment in the video.</p>
+        <ol id="timestamps" class="timestamps"></ol>
+      </div>
+
+      <div class="card">
+        <h3>Action Items</h3>
+        <ul id="actions" class="checklist"></ul>
+      </div>
+
+      <div class="card" id="glossaryCard">
+        <h3>Key Terms</h3>
+        <dl id="glossary"></dl>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Notes are generated from the video's transcript by Grok. Always check the video itself for anything important — Grok only uses what was actually said.</p>
+      <p><a href="https://github.com/" target="_blank" rel="noopener">Source code on GitHub</a> · MIT License</p>
+    </footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
